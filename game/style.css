@@ -1,0 +1,36 @@
+/* Senja Grand Prix — page chrome around the canvas. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0c1020;
+  color: #f2f2e8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#stage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #2e6b34;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+}
+
+#help {
+  margin: 10px 4px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #cfd3e0;
+}
