@@ -29,9 +29,21 @@ function copyTreeSorted(source, target) {
   }
 }
 
+function clearDirContents(dir) {
+  if (!existsSync(dir)) {
+    mkdirSync(dir, { recursive: true });
+    return;
+  }
+  // Never remove the output directory itself: in the grader it is a
+  // root-owned mount point (/output) that this process cannot recreate.
+  // Remove only the entries inside it, one by one.
+  for (const name of readdirSync(dir)) {
+    rmSync(join(dir, name), { recursive: true, force: true });
+  }
+}
+
 function main() {
-  if (existsSync(outputDir)) rmSync(outputDir, { recursive: true, force: true });
-  mkdirSync(outputDir, { recursive: true });
+  clearDirContents(outputDir);
   copyTreeSorted(join(repoRoot, "game"), join(outputDir, "game"));
   copyTreeSorted(join(repoRoot, "screenshots"), join(outputDir, "screenshots"));
   const dossier = buildDossier(outputDir, { text_max_bytes: 163840 });
